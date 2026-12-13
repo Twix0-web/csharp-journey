@@ -1,0 +1,4 @@
+2026-12-06 INFO: App started
+2026-12-06 ERROR: Connection failed
+2026-12-06 WARNING: Low memory
+2026-12-06 ERROR: Database timeout

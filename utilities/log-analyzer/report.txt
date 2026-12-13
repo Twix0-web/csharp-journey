@@ -1,0 +1,1 @@
+ERRORS = 2 WARNING = 1 INFOS = 1

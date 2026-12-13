@@ -1,16 +1,45 @@
 ﻿using System;
 
-for(int i = 1; i <= 100; i++)
+Random rnd = new Random();
+int gamesPlayed = 0, wins = 0;
+string again;
+
+
+do
 {
-    if(i % 15 == 0)
-        Console.WriteLine("FizzBuzz");
-    else if( i % 3 == 0)
+    int secret = rnd.Next(1, 101);
+    int attempts = 0;
+    bool won = false;
+    
+    while(attempts < 7)
     {
-        Console.WriteLine("Fizz");
+        Console.WriteLine("Try num: ");
+        if (!int.TryParse(Console.ReadLine(), out int num))
+        {
+            Console.WriteLine("not a num");   
+            continue; 
+        }
+
+        attempts++;
+
+        if (num == secret)
+        {
+            Console.WriteLine("win");
+            won = true;
+            break;
+        }
+        else if (num < secret)
+        {
+            Console.WriteLine("to low, go up");
+        }
+        else Console.WriteLine("to hight, go down");
     }
-    else if( i % 5 == 0)
-    {
-        Console.WriteLine("Buzz");
-    } 
-    else Console.WriteLine(i);
-}
+
+    gamesPlayed++;
+    if (won) wins++;
+
+    Console.WriteLine("try again (y/n): ");
+    again = Console.ReadLine()?.Trim().ToLower() ?? "n";
+}while(again == "y");
+
+Console.WriteLine($"Games: {gamesPlayed}, wins: {wins}");
